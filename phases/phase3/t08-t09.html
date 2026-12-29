@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оценка разработки • Фаза 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 3vw;background:#f4f6fa;color:#172944;font:15px/1.45 system-ui,sans-serif;max-width:1450px}
+header,.status,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+b,small{color:#166763}small{font-weight:bold;letter-spacing:1px}h1{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:5px 0}
+p{max-width:95ch;margin:12px 0}button,.load{font:inherit;font-weight:600;cursor:pointer;background:white;padding:9px 14px;border:1px solid #becbda;border-radius:8px;color:#153a51}button:hover,.load:hover{border-color:#16736e}#finish{background:#11665f;color:white;border:1px solid transparent}#finish:disabled{background:#647384;cursor:default}
+.status{background:#173450;color:white;padding:14px 18px;border-radius:12px 12px 0 0;margin-top:22px;gap:16px 32px}.status strong{margin-left:auto;font-size:18px}
+.wrap{overflow:auto;max-height:65vh;background:white;border:1px solid #d5dde5;border-radius:0 0 12px 12px}
+table{width:100%;border-spacing:0;font-size:14px}
+th{position:sticky;top:0;background:#e6edf5;text-align:left;padding:12px 8px}td{padding:10px 8px;border-top:1px solid #e1e6ed}td:first-child,th:first-child{padding-left:16px;min-width:290px;width:33%}td:last-child{min-width:180px;width:21%}
+td small{display:inline-block;margin-right:8px}td span{display:block;color:#546679;font-size:13px;margin-top:3px}
+input{font:inherit;color:#123555;border:1px solid #b2c2d5;border-radius:6px;padding:8px;width:100%;min-width:73px;background:#fcfdff}input:focus{outline:2px solid #14766c}input.final{background:#e8f6f1;border-color:#94c5b8;font-weight:700}input:disabled{background:#eff1f3;border-color:transparent}input.invalid{border:2px solid #c15230}tr:hover{background:#f7fafb}.range{text-align:center;font-variant-numeric:tabular-nums}
+footer{padding:16px 0}#note{color:#455970}#error{color:#9e3b21}label input[type=checkbox]{min-width:auto;width:auto}
+@media print{body{padding:0;background:white;font-size:11px}.wrap{max-height:none;overflow:visible}table,td span{font-size:10px}td:first-child,td:last-child{min-width:0}input{min-width:0;padding:0;border:none}button,.load,#note{display:none}tr{break-inside:avoid}th{position:static}.status{color:#123;background:white}}
+</style>
+<header><div><small>ФАЗА 3 &nbsp; / &nbsp; T08 + T09</small><h1>Сколько времени займёт разработка?</h1></div>
+<div><button id="backup">Сохранить JSON</button> <button id="open">Загрузить JSON</button><input id="file" type="file" accept=".json" hidden></div></header>
+<p>Запишите три оценки в человеко-часах для каждого UC. Включите интерфейс, сервер, проверку ошибок и тестирование. Общую логику назначений учитывайте один раз в UC11.</p>
+<p>Сравните самую большую и маленькую оценки. Обсудите причины расхождения и впишите общее решение в зелёное поле. Можно вводить дробные часы через запятую или точку.</p>
+<div class="status" aria-live="polite"><span id="votes"></span><span id="progress"></span><strong id="total"></strong></div>
+<div class="wrap"><table><thead><tr><th>Сценарий</th><th>Едрышов</th><th>Косяков</th><th>Колодников</th><th>Разброс</th><th>Решение</th><th>Что обсудили</th></tr></thead><tbody></tbody></table></div>
+<footer><label><input id="agreed" type="checkbox" disabled> Все трое согласовали 14 итоговых оценок</label><button id="finish" disabled>Скачать итог в Markdown</button></footer>
+<div id="error" role="alert"></div>
+<div id="note">Разброс равен разнице между максимумом и минимумом. Для продолжения работы сохраните JSON перед закрытием вкладки. Данные остаются в браузере до закрытия страницы и никуда не отправляются.</div>
+<script>
+'use strict';
+const catalog=["UC01 — Авторизация","UC02 — Управление пользователями","UC03 — Управление группами","UC04 — Управление участниками групп","UC05 — Настройка прав группы","UC06 — Управление курсами","UC07 — Управление учебными материалами","UC08 — Управление тестами","UC09 — Генерация вопросов с помощью ИИ","UC10 — Назначение курса группе","UC11 — Автоматическое и повторное назначение обучения","UC12 — Прохождение учебных материалов","UC13 — Прохождение тестирования","UC14 — Просмотр и экспорт отчётности по группе"];
+const hints=["Вход, ошибка пароля, объединение прав","Список, создание и правка, уникальность логина","Создание и редактирование групп","Состав, вступление и выход. Общий пересчёт в UC11","Область действия, выдача и отзыв прав","Список, создание, изменение карточки","Текст, ссылка на видео, вложение и проверка","Создание теста и ручной ввод вариантов","Интеграция, черновик, проверка и отказ API","Групповое правило, срок, изменение периода","Общий механизм личных назначений, сроки и дубли","Выдача курса, скачивание, прогресс","Ответы, балл, попытка и изменение статуса","Сводка по группе и серверная выгрузка PDF"];
+const el=s=>document.querySelector(s);
+const fmt=x=>x.toLocaleString("ru-RU",{maximumFractionDigits:2});
+function num(s){
+ const x=Number(s.trim().replace(',','.'));
+ return /^\d+([.,]\d{1,2})?$/.test(s.trim())&&x>0&&Number.isSafeInteger(Math.round(x*100)*42)?x:null
+}
+const rows=catalog.map((title,i)=>{
+ const tr=el('tbody').insertRow(),td=tr.insertCell();
+ td.innerHTML='<small>'+title.slice(0,4)+'</small>'+title.slice(7)+'<span>'+hints[i]+'</span>';
+ function box(label,numeric=true){
+  const q=document.createElement('input');q.setAttribute('aria-label',title.slice(0,4)+' '+label);
+  if(numeric)q.inputMode='decimal';
+  q.addEventListener('input',()=>{el('#agreed').checked=false; if(fields.slice(0,3).includes(q))fields[3].value=''; update()});
+  tr.insertCell().append(q);return q;
+ }
+ const fields=['Едрышов','Косяков','Колодников'].map(s=>box(s));
+ const range=tr.insertCell();range.className='range';
+ const final=box('Решение');final.className='final';
+ fields.push(final,box('Что обсудили',false));
+ return {fields,range};
+});
+function update(){
+ let votes=0,count=0,sum=0;
+ for(const {fields:f,range} of rows){
+  const values=f.slice(0,4).map(q=>{const x=num(q.value);q.classList.toggle('invalid',q.value!==''&&x===null);return x});
+  const v=values.slice(0,3).filter(x=>x!==null);votes+=v.length;
+  range.textContent=v.length===3?fmt(Math.max(...v)-Math.min(...v)):'—';
+  f[3].disabled=v.length!==3;
+  if(!f[3].disabled&&values[3]!==null){count++;sum+=Math.round(values[3]*100)}
+ }
+ const ready=count===14;el('#agreed').disabled=!ready;
+ if(!ready)el('#agreed').checked=false;
+ const ok=ready&&el('#agreed').checked;
+ el('#votes').textContent='Оценок '+votes+' из 42';
+ el('#progress').textContent='Решений '+count+' из 14';
+ el('#total').textContent=ready?(ok?'Итого ':'До подтверждения ')+fmt(sum/100)+' чел.-ч':'Итог пока не определён';
+ el('#finish').disabled=!ok;return sum/100;
+}
+function save(name,data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+el('#backup').onclick=()=>save('phase3-estimates.json',JSON.stringify({catalog,values:rows.map(r=>r.fields.map(q=>q.value))},null,2));
+el('#open').onclick=()=>el('#file').click();
+el('#file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(JSON.stringify(data.catalog)!==JSON.stringify(catalog)||!Array.isArray(data.values)||data.values.length!==14||!data.values.every(row=>Array.isArray(row)&&row.length===5&&row.every(s=>typeof s==='string')))throw Error();
+  if(rows.some(r=>r.fields.some(f=>f.value))&&!confirm('Заменить текущие значения данными из файла?'))return;
+  rows.forEach((r,i)=>r.fields.forEach((q,j)=>q.value=data.values[i][j]));
+  el('#agreed').checked=false;el('#error').textContent='';update()
+ }catch{el('#error').textContent='Не удалось открыть данные. Нужен JSON, сохранённый из этой формы.'}finally{e.target.value=''}
+};
+el('#agreed').onchange=update;
+el('#finish').onclick=()=>{
+ const total=update();if(el('#finish').disabled)return;
+ const md=['# T08 и T09 — Оценка разработки по сценариям','','Единица измерения — человеко-час. Итог по каждой строке выбран в открытом обсуждении. Разброс равен разности наибольшей и наименьшей оценки.','','| UC | Едрышов | Косяков | Колодников | Разброс | Согласовано | Обсуждение |','|---|---:|---:|---:|---:|---:|---|'];
+ rows.forEach(({fields:f,range},i)=>{
+  let note=f[4].value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('|','&#124;');
+  md.push('| '+[catalog[i],...f.slice(0,3).map(q=>fmt(num(q.value))),range.textContent,fmt(num(f[3].value)),note].join(' | ')+' |');
+ });
+ md.push('','**Всего по 14 UC — '+fmt(total)+' чел.-ч.**','','Разница с оценкой по UCP составляет '+fmt(total-2096.84)+' чел.-ч ('+fmt((total/2096.84-1)*100)+' % относительно UCP).','');
+ save('t09-estimates.md',md.join('\n'))
+};
+update();
+</script>
+</html>
