@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="1010" viewBox="0 0 1310 1010" role="img">
+<title>График разработки MVP по рабочим дням</title>
+<desc>Каждая полоса показывает занятость всех указанных в строке специалистов.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.00" y="0" width="1310.00" height="1010" rx="0" fill="white"/>
+<text x="25.00" y="41" font-size="26" fill="#16314B" font-weight="700" text-anchor="start">План разработки MVP</text>
+<text x="1265.00" y="41" font-size="19" fill="#16314B" font-weight="600" text-anchor="end">11.01.2027 – 12.05.2027</text>
+<text x="25.00" y="74" font-size="15" fill="#415B73" font-weight="400" text-anchor="start">88 рабочих дней   /   24 работы   /   2096 чел.-ч</text>
+<rect x="22.00" y="150" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="214" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="278" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="342" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="406" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="470" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="534" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="598" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="662" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="726" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="790" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="22.00" y="854" width="1252.00" height="32" rx="0" fill="#F1F5F9"/>
+<rect x="475.00" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="472.00" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">11.01</text>
+<rect x="519.89" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="516.89" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">18.01</text>
+<rect x="564.77" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="561.77" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">25.01</text>
+<rect x="609.66" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="606.66" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">01.02</text>
+<rect x="654.55" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="651.55" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">08.02</text>
+<rect x="699.43" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="696.43" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">15.02</text>
+<rect x="744.32" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="741.32" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">22.02</text>
+<rect x="789.20" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="786.20" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">01.03</text>
+<rect x="834.09" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="831.09" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">08.03</text>
+<rect x="878.98" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="875.98" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">15.03</text>
+<rect x="923.86" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="920.86" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">22.03</text>
+<rect x="968.75" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="965.75" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">29.03</text>
+<rect x="1013.64" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="1010.64" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">05.04</text>
+<rect x="1058.52" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="1055.52" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">12.04</text>
+<rect x="1103.41" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="1100.41" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">19.04</text>
+<rect x="1148.30" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="1145.30" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">26.04</text>
+<rect x="1193.18" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="1190.18" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">03.05</text>
+<rect x="1238.07" y="145" width="1.00" height="773" rx="0" fill="#CCDAE4"/>
+<text x="1235.07" y="135" font-size="11" fill="#415B73" font-weight="400" text-anchor="start">10.05</text>
+<text x="30.00" y="110" font-size="13" fill="#16314B" font-weight="700" text-anchor="start">Код</text>
+<text x="83.00" y="110" font-size="13" fill="#16314B" font-weight="700" text-anchor="start">Работа</text>
+<text x="402.00" y="110" font-size="13" fill="#16314B" font-weight="700" text-anchor="start">Состав</text>
+<text x="475.00" y="110" font-size="13" fill="#16314B" font-weight="700" text-anchor="start">Понедельник каждой недели</text>
+<text x="30.00" y="171" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P01</text>
+<text x="83.00" y="171" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Границы системы и контракты API</text>
+<text x="404.00" y="171" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">BFQ</text>
+<rect x="475.00" y="155" width="26.93" height="22" rx="4" fill="#B15C11"/>
+<text x="488.47" y="170" font-size="12" fill="white" font-weight="600" text-anchor="middle">3</text>
+<text x="30.00" y="203" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P02</text>
+<text x="83.00" y="203" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Схема данных и миграции</text>
+<text x="404.00" y="203" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">B</text>
+<rect x="501.93" y="187" width="80.80" height="22" rx="4" fill="#065E75"/>
+<text x="542.33" y="202" font-size="12" fill="white" font-weight="600" text-anchor="middle">9</text>
+<text x="30.00" y="235" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P03</text>
+<text x="83.00" y="235" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Каркас приложения и навигация</text>
+<text x="404.00" y="235" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">F</text>
+<rect x="501.93" y="219" width="71.82" height="22" rx="4" fill="#4F57A5"/>
+<text x="537.84" y="234" font-size="12" fill="white" font-weight="600" text-anchor="middle">8</text>
+<text x="30.00" y="267" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P04</text>
+<text x="83.00" y="267" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Стенд, сборка и тестовые данные</text>
+<text x="404.00" y="267" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">Q</text>
+<rect x="501.93" y="251" width="80.80" height="22" rx="4" fill="#07805D"/>
+<text x="542.33" y="266" font-size="12" fill="white" font-weight="600" text-anchor="middle">9</text>
+<text x="30.00" y="299" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P05</text>
+<text x="83.00" y="299" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Вход, пользователи и права групп</text>
+<text x="404.00" y="299" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">B</text>
+<rect x="582.73" y="283" width="125.68" height="22" rx="4" fill="#065E75"/>
+<text x="645.57" y="298" font-size="12" fill="white" font-weight="600" text-anchor="middle">14</text>
+<text x="30.00" y="331" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P06</text>
+<text x="83.00" y="331" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Экраны входа и управления группами</text>
+<text x="404.00" y="331" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">F</text>
+<rect x="573.75" y="315" width="107.73" height="22" rx="4" fill="#4F57A5"/>
+<text x="627.61" y="330" font-size="12" fill="white" font-weight="600" text-anchor="middle">12</text>
+<text x="30.00" y="363" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P07</text>
+<text x="83.00" y="363" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Членство и проверки пересечения прав</text>
+<text x="404.00" y="363" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">Q</text>
+<rect x="582.73" y="347" width="107.73" height="22" rx="4" fill="#07805D"/>
+<text x="636.59" y="362" font-size="12" fill="white" font-weight="600" text-anchor="middle">12</text>
+<text x="30.00" y="395" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P08</text>
+<text x="83.00" y="395" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Курсы и хранение материалов</text>
+<text x="404.00" y="395" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">B</text>
+<rect x="708.41" y="379" width="89.77" height="22" rx="4" fill="#065E75"/>
+<text x="753.30" y="394" font-size="12" fill="white" font-weight="600" text-anchor="middle">10</text>
+<text x="30.00" y="427" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P09</text>
+<text x="83.00" y="427" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Редактор текста, видео и вложений</text>
+<text x="404.00" y="427" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">F</text>
+<rect x="681.48" y="411" width="98.75" height="22" rx="4" fill="#4F57A5"/>
+<text x="730.85" y="426" font-size="12" fill="white" font-weight="600" text-anchor="middle">11</text>
+<text x="30.00" y="459" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P10</text>
+<text x="83.00" y="459" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">API генерации и проверка черновиков</text>
+<text x="404.00" y="459" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">Q</text>
+<rect x="914.89" y="443" width="125.68" height="22" rx="4" fill="#07805D"/>
+<text x="977.73" y="458" font-size="12" fill="white" font-weight="600" text-anchor="middle">14</text>
+<text x="30.00" y="491" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P11</text>
+<text x="83.00" y="491" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Правила, сроки и повторы назначений</text>
+<text x="404.00" y="491" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">B</text>
+<rect x="798.18" y="475" width="134.66" height="22" rx="4" fill="#065E75"/>
+<text x="865.51" y="490" font-size="12" fill="white" font-weight="600" text-anchor="middle">15</text>
+<text x="30.00" y="523" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P12</text>
+<text x="83.00" y="523" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Форма назначения группе</text>
+<text x="404.00" y="523" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">F</text>
+<rect x="780.23" y="507" width="80.80" height="22" rx="4" fill="#4F57A5"/>
+<text x="820.62" y="522" font-size="12" fill="white" font-weight="600" text-anchor="middle">9</text>
+<text x="30.00" y="555" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P13</text>
+<text x="83.00" y="555" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Хранение тестов и ключей ответов</text>
+<text x="404.00" y="555" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">Q</text>
+<rect x="690.45" y="539" width="116.70" height="22" rx="4" fill="#07805D"/>
+<text x="748.81" y="554" font-size="12" fill="white" font-weight="600" text-anchor="middle">13</text>
+<text x="30.00" y="587" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P14</text>
+<text x="83.00" y="587" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Редактор тестов и отбор вопросов ИИ</text>
+<text x="404.00" y="587" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">F</text>
+<rect x="932.84" y="571" width="116.70" height="22" rx="4" fill="#4F57A5"/>
+<text x="991.19" y="586" font-size="12" fill="white" font-weight="600" text-anchor="middle">13</text>
+<text x="30.00" y="619" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P15</text>
+<text x="83.00" y="619" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Выдача курса и запись прогресса</text>
+<text x="404.00" y="619" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">B</text>
+<rect x="932.84" y="603" width="116.70" height="22" rx="4" fill="#065E75"/>
+<text x="991.19" y="618" font-size="12" fill="white" font-weight="600" text-anchor="middle">13</text>
+<text x="30.00" y="651" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P16</text>
+<text x="83.00" y="651" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Проверка ответов и история попыток</text>
+<text x="404.00" y="651" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">Q</text>
+<rect x="807.16" y="635" width="107.73" height="22" rx="4" fill="#07805D"/>
+<text x="861.02" y="650" font-size="12" fill="white" font-weight="600" text-anchor="middle">12</text>
+<text x="30.00" y="683" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P17</text>
+<text x="83.00" y="683" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Кабинет сотрудника и прохождение</text>
+<text x="404.00" y="683" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">F</text>
+<rect x="1049.55" y="667" width="98.75" height="22" rx="4" fill="#4F57A5"/>
+<text x="1098.92" y="682" font-size="12" fill="white" font-weight="600" text-anchor="middle">11</text>
+<text x="30.00" y="715" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P18</text>
+<text x="83.00" y="715" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Сводка и просрочки по группе</text>
+<text x="404.00" y="715" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">B</text>
+<rect x="1094.43" y="699" width="98.75" height="22" rx="4" fill="#065E75"/>
+<text x="1143.81" y="714" font-size="12" fill="white" font-weight="600" text-anchor="middle">11</text>
+<text x="30.00" y="747" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P19</text>
+<text x="83.00" y="747" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Экран отчёта и выгрузка</text>
+<text x="404.00" y="747" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">F</text>
+<rect x="861.02" y="731" width="71.82" height="22" rx="4" fill="#4F57A5"/>
+<text x="896.93" y="746" font-size="12" fill="white" font-weight="600" text-anchor="middle">8</text>
+<text x="30.00" y="779" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P20</text>
+<text x="83.00" y="779" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Шаблон и формирование PDF</text>
+<text x="404.00" y="779" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">Q</text>
+<rect x="1094.43" y="763" width="62.84" height="22" rx="4" fill="#07805D"/>
+<text x="1125.85" y="778" font-size="12" fill="white" font-weight="600" text-anchor="middle">7</text>
+<text x="30.00" y="811" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P21</text>
+<text x="83.00" y="811" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Проверка повторов и смены групп</text>
+<text x="404.00" y="811" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">BQ</text>
+<rect x="1049.55" y="795" width="44.89" height="22" rx="4" fill="#B15C11"/>
+<text x="1071.99" y="810" font-size="12" fill="white" font-weight="600" text-anchor="middle">5</text>
+<text x="30.00" y="843" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P22</text>
+<text x="83.00" y="843" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Интеграция редактора и генерации</text>
+<text x="404.00" y="843" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">FQ</text>
+<rect x="1157.27" y="827" width="35.91" height="22" rx="4" fill="#B15C11"/>
+<text x="1175.23" y="842" font-size="12" fill="white" font-weight="600" text-anchor="middle">4</text>
+<text x="30.00" y="875" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P23</text>
+<text x="83.00" y="875" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Сквозные проверки и исправления</text>
+<text x="404.00" y="875" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">BFQ</text>
+<rect x="1193.18" y="859" width="44.89" height="22" rx="4" fill="#B15C11"/>
+<text x="1215.62" y="874" font-size="12" fill="white" font-weight="600" text-anchor="middle">5</text>
+<text x="30.00" y="907" font-size="13" fill="#415B73" font-weight="600" text-anchor="start">P24</text>
+<text x="83.00" y="907" font-size="13" fill="#16314B" font-weight="400" text-anchor="start">Развёртывание и приёмка</text>
+<text x="404.00" y="907" font-size="13" fill="#16314B" font-weight="600" text-anchor="start">BFQ</text>
+<rect x="1238.07" y="891" width="26.93" height="22" rx="4" fill="#B15C11"/>
+<text x="1251.53" y="906" font-size="12" fill="white" font-weight="600" text-anchor="middle">3</text>
+<rect x="26.00" y="943" width="16.00" height="16" rx="3" fill="#065E75"/>
+<text x="51.00" y="957" font-size="14" fill="#16314B" font-weight="400" text-anchor="start">B • Сервер</text>
+<rect x="227.00" y="943" width="16.00" height="16" rx="3" fill="#4F57A5"/>
+<text x="252.00" y="957" font-size="14" fill="#16314B" font-weight="400" text-anchor="start">F • Интерфейс</text>
+<rect x="443.00" y="943" width="16.00" height="16" rx="3" fill="#07805D"/>
+<text x="468.00" y="957" font-size="14" fill="#16314B" font-weight="400" text-anchor="start">Q • Полный стек и тесты</text>
+<rect x="746.00" y="943" width="16.00" height="16" rx="3" fill="#B15C11"/>
+<text x="771.00" y="957" font-size="14" fill="#16314B" font-weight="400" text-anchor="start">Совместная работа</text>
+<text x="25.00" y="988" font-size="13" fill="#415B73" font-weight="400" text-anchor="start">Число на полосе — длительность в рабочих днях. Субботы и воскресенья пропущены. Праздники не учитываются.</text>
+</g></svg>
