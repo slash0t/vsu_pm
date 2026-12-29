@@ -1,35 +1,108 @@
 <!doctype html>
 <html lang="ru">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Оценка разработки • Фаза 3</title>
+<title>Фаза 3. Оценка трудозатрат по сценариям</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:32px 3vw;background:#f4f6fa;color:#172944;font:15px/1.45 system-ui,sans-serif;max-width:1450px}
-header,.status,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
-b,small{color:#166763}small{font-weight:bold;letter-spacing:1px}h1{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:5px 0}
-p{max-width:95ch;margin:12px 0}button,.load{font:inherit;font-weight:600;cursor:pointer;background:white;padding:9px 14px;border:1px solid #becbda;border-radius:8px;color:#153a51}button:hover,.load:hover{border-color:#16736e}#finish{background:#11665f;color:white;border:1px solid transparent}#finish:disabled{background:#647384;cursor:default}
-.status{background:#173450;color:white;padding:14px 18px;border-radius:12px 12px 0 0;margin-top:22px;gap:16px 32px}.status strong{margin-left:auto;font-size:18px}
-.wrap{overflow:auto;max-height:65vh;background:white;border:1px solid #d5dde5;border-radius:0 0 12px 12px}
-table{width:100%;border-spacing:0;font-size:14px}
-th{position:sticky;top:0;background:#e6edf5;text-align:left;padding:12px 8px}td{padding:10px 8px;border-top:1px solid #e1e6ed}td:first-child,th:first-child{padding-left:16px;min-width:290px;width:33%}td:last-child{min-width:180px;width:21%}
-td small{display:inline-block;margin-right:8px}td span{display:block;color:#546679;font-size:13px;margin-top:3px}
-input{font:inherit;color:#123555;border:1px solid #b2c2d5;border-radius:6px;padding:8px;width:100%;min-width:73px;background:#fcfdff}input:focus{outline:2px solid #14766c}input.final{background:#e8f6f1;border-color:#94c5b8;font-weight:700}input:disabled{background:#eff1f3;border-color:transparent}input.invalid{border:2px solid #c15230}tr:hover{background:#f7fafb}.range{text-align:center;font-variant-numeric:tabular-nums}
-footer{padding:16px 0}#note{color:#455970}#error{color:#9e3b21}label input[type=checkbox]{min-width:auto;width:auto}
-@media print{body{padding:0;background:white;font-size:11px}.wrap{max-height:none;overflow:visible}table,td span{font-size:10px}td:first-child,td:last-child{min-width:0}input{min-width:0;padding:0;border:none}button,.load,#note{display:none}tr{break-inside:avoid}th{position:static}.status{color:#123;background:white}}
+* { box-sizing: border-box }
+body {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1.5rem 2.5%;
+  color: #141414;
+  background: white;
+  font: 17px/1.35 "Times New Roman", "Liberation Serif", serif;
+}
+h1 { font-size: 1.48em; text-align: center; margin: .4em 0 1em }
+h2 { font-size: 1.13em; line-height: 1.3; margin: 1.25em 0 .4em }
+p { margin: .6em 0 }
+.controls, .status, footer { display: flex; align-items: center; flex-wrap: wrap; gap: .55em 1em }
+button {
+  background: #f1f1f1;
+  border: 1px solid #838383;
+  border-radius: 2px;
+  padding: .45em .8em;
+  cursor: pointer;
+  font: 15px Arial, sans-serif;
+}
+button:hover:enabled { background: #e5e5e5 }
+button:disabled { cursor: default }
+.status { padding: .5em 0; border-top: 1px solid #555 }
+.status strong { margin-left: auto }
+.wrap { overflow: auto; margin: .75em 0; border: 1px solid #444; max-height: 65vh }
+table { width: 100%; border-spacing: 0; font-size: 16px }
+th, td { padding: 5px 7px; border-right: 1px solid #777; border-bottom: 1px solid #777 }
+th { position: sticky; top: 0; z-index: 1; background: #eaeaea; border-color: #444 }
+th:first-child, th:last-child { text-align: left }
+td:first-child { width: 33%; min-width: 255px }
+td:last-child { width: 24%; min-width: 200px }
+tr:last-child td { border-bottom: 0 }
+tr > :last-child { border-right: 0 }
+td small { display: inline-block; font-size: 1em; margin-right: .55em; font-weight: bold }
+td input {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  min-width: 66px;
+  border: 1px solid #ccc;
+  padding: 5px;
+  background: white;
+}
+td input[inputmode=decimal], .range { text-align: right; font-variant-numeric: tabular-nums }
+td input.final { font-weight: bold; border-color: #777 }
+td input:disabled { background: #eee }
+td input.invalid { border: 2px solid #922 }
+:focus-visible { outline: 2px solid #215780; outline-offset: 1px }
+footer { margin-top: .9em }
+#error { color: #922 }
+#note { font-size: .95em }
+@media print {
+  @page { size: A4 landscape; margin: 12mm }
+  body { padding: 0; font-size: 11pt }
+  .wrap { max-height: none; overflow: visible }
+  table { font-size: 10pt }
+  td:first-child, td:last-child, td input { min-width: 0 }
+  td input { padding: 0; border: none }
+  button, .controls, #note, #error { display: none }
+  tr { break-inside: avoid }
+  th { position: static; background: white }
+}
 </style>
-<header><div><small>ФАЗА 3 &nbsp; / &nbsp; T08 + T09</small><h1>Сколько времени займёт разработка?</h1></div>
-<div><button id="backup">Сохранить JSON</button> <button id="open">Загрузить JSON</button><input id="file" type="file" accept=".json" hidden></div></header>
-<p style="color:#85480f"><strong>Учебная модель.</strong> Пример заполнен за троих. В колонке решения стоят медианы. Для обсуждения замените значения собственными оценками.</p><p>Запишите три оценки в человеко-часах для каждого UC. Включите интерфейс, сервер, проверку ошибок и тестирование. Общую логику назначений учитывайте один раз в UC11.</p>
-<p>Сравните самую большую и маленькую оценки. Обсудите причины расхождения и впишите общее решение в зелёное поле. Можно вводить дробные часы через запятую или точку.</p>
-<div class="status" aria-live="polite"><span id="votes"></span><span id="progress"></span><strong id="total"></strong></div>
-<div class="wrap"><table><thead><tr><th>Сценарий</th><th>Едрышов</th><th>Косяков</th><th>Колодников</th><th>Разброс</th><th>Решение</th><th>Что обсудили</th></tr></thead><tbody></tbody></table></div>
-<footer><label><input id="agreed" type="checkbox" disabled> Все трое согласовали 14 итоговых оценок</label><button id="finish" disabled>Скачать итог в Markdown</button></footer>
+</head>
+<body>
+<h1>Фаза 3. Оценка трудозатрат по сценариям</h1>
+<p>Исходный пример содержит модельные данные, подготовленные с помощью ИИ. До начала обсуждения в графе «Решение» стоит медиана трёх значений. Индивидуальные ответы в исходном примере отсутствуют.</p>
+<h2>1. Оценки участников</h2>
+<p>Укажите трудозатраты в человеко-часах с учётом интерфейса, серверной части, обработки ошибок и тестирования. Общую логику назначений учитывайте один раз в UC11. Дробные часы можно вводить через запятую или точку.</p>
+<div class="controls">
+  <button id="backup">Сохранить JSON</button>
+  <button id="open">Загрузить JSON</button>
+  <input id="file" type="file" accept=".json" hidden>
+</div>
+<p id="note">Форма работает без сети. Сохраните изменения в JSON перед закрытием страницы.</p>
 <div id="error" role="alert"></div>
-<div id="note">Разброс равен разнице между максимумом и минимумом. Для продолжения работы сохраните JSON перед закрытием вкладки. Данные остаются в браузере до закрытия страницы и никуда не отправляются.</div>
+<div class="wrap">
+  <table aria-label="Оценки по 14 сценариям, чел.-ч">
+    <thead><tr>
+      <th>Сценарий</th><th>Едрышов</th><th>Косяков</th><th>Колодников</th>
+      <th>Разброс</th><th>Решение</th><th>Комментарий</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<div class="status" aria-live="polite">
+  <span id="votes"></span><span id="progress"></span><strong id="total"></strong>
+</div>
+<h2>2. Согласование</h2>
+<p>Разброс равен разнице между максимальной и минимальной оценками. Обсудите расхождения и внесите итоговые оценки в графу «Решение». При изменении исходных данных решение по строке сбрасывается.</p>
+<footer>
+  <label><input id="agreed" type="checkbox" disabled> Все трое согласовали 14 итоговых оценок</label>
+  <button id="finish" disabled>Скачать таблицу в Markdown</button>
+</footer>
 <script>
 'use strict';
 const catalog=["UC01 — Авторизация","UC02 — Управление пользователями","UC03 — Управление группами","UC04 — Управление участниками групп","UC05 — Настройка прав группы","UC06 — Управление курсами","UC07 — Управление учебными материалами","UC08 — Управление тестами","UC09 — Генерация вопросов с помощью ИИ","UC10 — Назначение курса группе","UC11 — Автоматическое и повторное назначение обучения","UC12 — Прохождение учебных материалов","UC13 — Прохождение тестирования","UC14 — Просмотр и экспорт отчётности по группе"];
-const hints=["Вход, ошибка пароля, объединение прав","Список, создание и правка, уникальность логина","Создание и редактирование групп","Состав, вступление и выход. Общий пересчёт в UC11","Область действия, выдача и отзыв прав","Список, создание, изменение карточки","Текст, ссылка на видео, вложение и проверка","Создание теста и ручной ввод вариантов","Интеграция, черновик, проверка и отказ API","Групповое правило, срок, изменение периода","Общий механизм личных назначений, сроки и дубли","Выдача курса, скачивание, прогресс","Ответы, балл, попытка и изменение статуса","Сводка по группе и серверная выгрузка PDF"];
 const el=s=>document.querySelector(s);
 const fmt=x=>x.toLocaleString("ru-RU",{maximumFractionDigits:2});
 function num(s){
@@ -38,7 +111,7 @@ function num(s){
 }
 const rows=catalog.map((title,i)=>{
  const tr=el('tbody').insertRow(),td=tr.insertCell();
- td.innerHTML='<small>'+title.slice(0,4)+'</small>'+title.slice(7)+'<span>'+hints[i]+'</span>';
+ td.innerHTML='<small>'+title.slice(0,4)+'</small>'+title.slice(7);
  function box(label,numeric=true){
   const q=document.createElement('input');q.setAttribute('aria-label',title.slice(0,4)+' '+label);
   if(numeric)q.inputMode='decimal';
@@ -48,7 +121,7 @@ const rows=catalog.map((title,i)=>{
  const fields=['Едрышов','Косяков','Колодников'].map(s=>box(s));
  const range=tr.insertCell();range.className='range';
  const final=box('Решение');final.className='final';
- fields.push(final,box('Что обсудили',false));
+ fields.push(final,box('Комментарий',false));
  return {fields,range};
 });
 function update(){
@@ -86,7 +159,7 @@ el('#file').onchange=async e=>{
 el('#agreed').onchange=update;
 el('#finish').onclick=()=>{
  const total=update();if(el('#finish').disabled)return;
- const md=['# T08 и T09 — Оценка разработки по сценариям','','Единица измерения — человеко-час. Начальные значения формы модельные. Итог формируется из столбца решений. Разброс равен разности наибольшей и наименьшей оценки.','','| UC | Едрышов | Косяков | Колодников | Разброс | Согласовано | Обсуждение |','|---|---:|---:|---:|---:|---:|---|'];
+ const md=['# T08–T09. Оценка трудозатрат по сценариям','','Единица измерения — человеко-час. Начальные оценки в форме были подготовлены с помощью ИИ как модельный пример. Итог равен сумме решений по строкам. Разброс равен разности наибольшей и наименьшей оценки.','','| UC | Едрышов | Косяков | Колодников | Разброс | Согласовано | Обсуждение |','|---|---:|---:|---:|---:|---:|---|'];
  rows.forEach(({fields:f,range},i)=>{
   let note=f[4].value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('|','&#124;');
   md.push('| '+[catalog[i],...f.slice(0,3).map(q=>fmt(num(q.value))),range.textContent,fmt(num(f[3].value)),note].join(' | ')+' |');
@@ -98,5 +171,5 @@ const model=[["72","64","80","72","Вход, ошибка пароля, объе
 rows.forEach((r,i)=>r.fields.forEach((q,j)=>q.value=model[i][j]));
 update();
 </script>
+</body>
 </html>
-
